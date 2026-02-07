@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Lydia ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: monospace;
+        }
+
+        #text {
+            color: #ff6f91;
+            font-size: 28px;
+            text-align: center;
+            opacity: 0;
+            text-shadow: 0 0 10px #ff4d6d;
+        }
+
+        .big {
+            font-size: 42px;
+            color: #ff1e56;
+            text-shadow: 0 0 20px #ff1e56;
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4d6d;
+            transform: rotate(45deg);
+            animation: float 5s linear infinite;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4d6d;
+            border-radius: 50%;
+        }
+
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 10px;
+            top: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(-600px) rotate(45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="text"></div>
+
+<script>
+const messages = [
+    "Hey babygirl...",
+    "There’s something I want to tell you.",
+    "Not because you did anything wrong...",
+    "But because you mean more to me than you realize.",
+    "Before I say it...",
+    "3",
+    "2",
+    "1",
+    "Lydia...",
+    "My sweet milkies ❤️",
+    "Even when I’m quiet or low...",
+    "You’re my favorite person.",
+    "You make everything brighter.",
+    "And I need you to hear this clearly...",
+    "I love you ❤️"
+];
+
+let i = 0;
+const textDiv = document.getElementById("text");
+
+function showMessage() {
+    if (i < messages.length) {
+        textDiv.style.opacity = 0;
+        textDiv.style.transform = "translateY(50px)";
+        setTimeout(() => {
+            textDiv.innerHTML = messages[i];
+            textDiv.style.opacity = 1;
+            textDiv.style.transform = "translateY(0)";
+            if (messages[i] === "I love you ❤️") {
+                textDiv.classList.add("big");
+                createHearts();
+            }
+            i++;
+        }, 500);
+
+        setTimeout(showMessage, 2500);
+    }
+}
+
+function createHearts() {
+    for (let j = 0; j < 20; j++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        heart.style.width = heart.style.height = (10 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+
+showMessage();
+</script>
+
+</body>
+</html>
